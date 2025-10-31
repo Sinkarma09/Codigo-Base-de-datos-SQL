@@ -1,0 +1,49 @@
+CREATE DATABASE tienda;
+USE tienda;
+CREATE TABLE Cliente (
+    CodCliente INT PRIMARY KEY,
+    Nombres VARCHAR(50),
+    Ape_Paterno VARCHAR(50),
+    Ape_Materno VARCHAR(50),
+    Ruc VARCHAR(20),
+    RazonSocial VARCHAR(100),
+    Telefono VARCHAR(15),
+    Indicador CHAR(1)
+);
+
+CREATE TABLE TipoProducto (
+    CodTipoProducto INT PRIMARY KEY,
+    DescTipoProducto VARCHAR(100),
+    Indicador CHAR(1)
+);
+
+CREATE TABLE Producto (
+    CodProducto INT PRIMARY KEY,
+    DescProducto VARCHAR(100),
+    Precio DECIMAL(10,2),
+    Stock INT,
+    CodTipoProducto INT,
+    Indicador CHAR(1),
+    FOREIGN KEY (CodTipoProducto) REFERENCES TipoProducto(CodTipoProducto)
+);
+
+CREATE TABLE Venta (
+    CodVenta INT PRIMARY KEY,
+    CodCliente INT,
+    FechaVenta DATE,
+    MontoTotal DECIMAL(10,2),
+    MontoIGV DECIMAL(10,2),
+    Indicador CHAR(1),
+    FOREIGN KEY (CodCliente) REFERENCES Cliente(CodCliente)
+);
+
+CREATE TABLE DetalleVenta (
+    CodDetalleVenta INT PRIMARY KEY,
+    CodVenta INT,
+    CodProducto INT,
+    UnidadesVendidas INT,
+    CostoFinal DECIMAL(10,2),
+    Indicador CHAR(1),
+    FOREIGN KEY (CodVenta) REFERENCES Venta(CodVenta),
+    FOREIGN KEY (CodProducto) REFERENCES Producto(CodProducto)
+);
